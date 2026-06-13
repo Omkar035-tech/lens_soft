@@ -1,0 +1,37 @@
+/* OBS Mode — hides all UI chrome, shows only the 3D canvas */
+body.obs-mode #settings-panel,
+body.obs-mode #side-panel,
+body.obs-mode .navbar,
+body.obs-mode .preview-container,
+body.obs-mode .ui-overlay {
+  display: none !important;
+}
+
+body.obs-mode {
+  background: transparent !important;
+}
+
+body.obs-mode canvas {
+  background: transparent !important;
+}
+
+/* Draggable region in frameless mode */
+.drag-region {
+  -webkit-app-region: drag;
+  height: 32px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: none;
+}
+
+body.obs-mode .drag-region {
+  display: block;
+}
+
+/* No-drag on interactive elements inside drag region */
+button, input, select, .no-drag {
+  -webkit-app-region: no-drag;
+}
